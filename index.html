@@ -77,12 +77,12 @@ h1{margin:0;font-size:22px}
 <fieldset id="cats" aria-label="Category"></fieldset>
 <button id="add">Add expense</button>
 <p id="msg" role="status"></p>
-<div id="links"><button type="button" class="plain" id="recent">Recent expenses</button><button type="button" class="plain" id="year">This year by month</button></div>
+<div id="links"><button type="button" class="plain" id="recent">Recent Expenses</button><button type="button" class="plain" id="year">Yearly Expenses</button></div>
 <div class="pair" id="editing" hidden><button type="button" class="plain" id="cancel">Cancel</button><button type="button" class="plain" id="del">Delete</button></div>
 </main>
 </form>
 <section id="list" hidden>
-<header><h1 id="title">Recent expenses</h1><button type="button" id="back">Back</button></header>
+<header><h1 id="title">Recent Expenses</h1><button type="button" id="back">Back</button></header>
 <ul id="items"></ul>
 <p id="none" role="status"></p>
 </section>
@@ -125,7 +125,7 @@ function readAmount(t) {
 // What everyone together spent this month. Every answer from the script brings it; an older answer never replaces a newer one.
 let asked = 0, shown = 0, year = null, view = '';
 const thisMonth = () => today().slice(0, 7);
-function drawTotal(n) { $('total').textContent = 'This month: ' + money(n) }
+function drawTotal(n) { $('total').textContent = 'This Month: ' + money(n) }
 async function call(body) {
   const turn = ++asked, r = await ask(body);
   if (typeof r.total === 'number' && turn > shown) { shown = turn; drawTotal(r.total); if (API) store.set('total', JSON.stringify([thisMonth(), r.total])); year = r; if (view === 'year') drawYear() }
@@ -179,7 +179,7 @@ function edit(x) {
   $('add').textContent = x ? 'Save changes' : 'Add expense';
   $('links').hidden = !!x; $('editing').hidden = !x;
 }
-const show = v => { const list = !!v; view = v; $('list').hidden = !list; $('title').textContent = 'Recent expenses'; $('f').hidden = list; scrollTo(0, 0) };
+const show = v => { const list = !!v; view = v; $('list').hidden = !list; $('title').textContent = 'Recent Expenses'; $('f').hidden = list; scrollTo(0, 0) };
 function drawList(recent) {
   $('none').textContent = recent.length ? 'Tap an expense to change or delete it.' : 'No expenses yet.';
   $('items').replaceChildren(...recent.map(x => {
@@ -203,12 +203,12 @@ function drawYear() {
   if (!year?.months) return;
   const now = year.year === +today().slice(0, 4) ? +today().slice(5, 7) : 12, last = Math.max(now, year.months.findLastIndex(n => n) + 1);
   const line = (name, n, c) => { const li = document.createElement('li'); li.className = c; li.append(...[name, money(n)].map(t => { const s = document.createElement('span'); s.textContent = t; return s })); return li };
-  $('title').textContent = 'Expenses in ' + year.year; $('none').textContent = '';
+  $('title').textContent = 'Yearly Expenses ' + year.year; $('none').textContent = '';
   $('items').replaceChildren(...year.months.slice(0, last).map((n, i) => line(new Date(2000, i, 1).toLocaleDateString('en-US', { month: 'long' }), n, 'month')),
     line('Total', year.months.reduce((t, n) => t + n, 0), 'month sum'));
 }
 async function openYear() {
-  show('year'); $('title').textContent = 'This year by month'; $('items').replaceChildren(); $('none').textContent = 'Loading…'; drawYear();
+  show('year'); $('title').textContent = 'Yearly Expenses'; $('items').replaceChildren(); $('none').textContent = 'Loading…'; drawYear();
   try { const r = await call({ do: 'list' }); if (!r.ok && view === 'year') $('none').textContent = r.error }
   catch { if (view === 'year') $('none').textContent = 'Could not load the latest. Check your internet and try again.' }
 }
