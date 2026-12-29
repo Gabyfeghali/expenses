@@ -48,6 +48,7 @@ fieldset label:has(:checked),.row input:focus{background:var(--chosen)}
 button{height:54px;border:0;border-radius:12px;background:var(--pick);color:var(--on);font-family:inherit;font-size:18px;font-weight:600;cursor:pointer}
 button:disabled{opacity:.6}
 .plain{height:44px;background:none;color:var(--mute);font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+#links{display:grid}
 .pair{display:grid;grid-template-columns:1fr 1fr}
 [hidden]{display:none!important}
 #list{max-width:520px;margin:auto}
@@ -57,10 +58,14 @@ h1{margin:0;font-size:22px}
 .kb #list header :focus{outline-color:#fff}
 #list ul{list-style:none;margin:0;padding:6px 16px}
 #list li button{width:100%;height:auto;min-height:60px;padding:8px 4px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;text-align:start;background:none;color:var(--ink);border-radius:0;border-bottom:1px solid var(--soft);font-size:16px;font-weight:600;line-height:1.3}
+#list li.month{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--soft)}
+#list li.sum{font-weight:700;border:0}
 #list small{grid-column:1/-1;font-size:14px;font-weight:400;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #none{padding:0 20px;text-align:center;color:var(--mute)}
 #msg{margin:0;min-height:21px;text-align:center;font-weight:600}
 #msg.bad{color:var(--bad)}
+/* Short phones: a little tighter, so everything still fits without scrolling. */
+@media (max-height:620px){.top{padding:8px 20px 6px}.amt{font-size:46px}main{padding-top:8px;gap:8px}fieldset{gap:7px}fieldset label,.row input{min-height:44px;height:44px}button{height:50px}.plain{height:40px}}
 </style>
 </head>
 <body>
@@ -72,12 +77,12 @@ h1{margin:0;font-size:22px}
 <fieldset id="cats" aria-label="Category"></fieldset>
 <button id="add">Add expense</button>
 <p id="msg" role="status"></p>
-<button type="button" class="plain" id="recent">Recent expenses</button>
+<div id="links"><button type="button" class="plain" id="recent">Recent expenses</button><button type="button" class="plain" id="year">This year by month</button></div>
 <div class="pair" id="editing" hidden><button type="button" class="plain" id="cancel">Cancel</button><button type="button" class="plain" id="del">Delete</button></div>
 </main>
 </form>
 <section id="list" hidden>
-<header><h1>Recent expenses</h1><button type="button" id="back">Back</button></header>
+<header><h1 id="title">Recent expenses</h1><button type="button" id="back">Back</button></header>
 <ul id="items"></ul>
 <p id="none" role="status"></p>
 </section>
@@ -118,12 +123,12 @@ function readAmount(t) {
   return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? Math.round(t * 100) / 100 : NaN;
 }
 // What everyone together spent this month. Every answer from the script brings it; an older answer never replaces a newer one.
-let asked = 0, shown = 0;
+let asked = 0, shown = 0, year = null, view = '';
 const thisMonth = () => today().slice(0, 7);
 function drawTotal(n) { $('total').textContent = 'This month: ' + money(n) }
 async function call(body) {
   const turn = ++asked, r = await ask(body);
-  if (typeof r.total === 'number' && turn > shown) { shown = turn; drawTotal(r.total); if (API) store.set('total', JSON.stringify([thisMonth(), r.total])) }
+  if (typeof r.total === 'number' && turn > shown) { shown = turn; drawTotal(r.total); if (API) store.set('total', JSON.stringify([thisMonth(), r.total])); year = r; if (view === 'year') drawYear() }
   return r;
 }
 async function ask(body) {
@@ -136,12 +141,18 @@ async function ask(body) {
 const ago = n => { const d = new Date(); d.setDate(d.getDate() - n); return day(d) };
 const made = [[86.4, 'Groceries', 0, ''], [32, 'Eating out', 1, 'Lunch'], [15.5, 'Transport', 1, 'Taxi'], [120, 'Bills', 3, 'Internet']]
   .map(([amount, category, n, note], i) => ({ ref: 'm' + i, amount, category, date: ago(n), note }));
+function demoYear() {
+  const y = today().slice(0, 4), m = +today().slice(5, 7) - 1;
+  const months = [2140, 1985.5, 2310.25, 1870, 2055.75, 2490, 3120.4, 2765, 1940.6, 2080, 2215.3, 0].map((n, i) =>
+    made.filter(x => x.date.startsWith(y) && +x.date.slice(5, 7) === i + 1).reduce((t, x) => t + x.amount, i < m ? n : 0));
+  return { year: +y, months, total: months[m] };
+}
 function demo(q) {
   const i = made.findIndex(x => x.ref === q.ref), { amount, category, note } = q;
   if (q.do === 'add') made.unshift({ ref: q.id, amount, category, note, date: q.date || today() });
   if (q.do === 'change') Object.assign(made[i], { amount, category, note, date: q.date });
   if (q.do === 'delete') made.splice(i, 1);
-  return { ok: true, categories: cats, recent: made.map(x => ({ ...x })), total: made.filter(x => x.date.startsWith(thisMonth())).reduce((t, x) => t + x.amount, 0) };
+  return { ok: true, categories: cats, recent: made.map(x => ({ ...x })), ...demoYear() };
 }
 function take(list) {
   if (!Array.isArray(list) || !list.length || list.join('|') === cats.join('|')) return;
@@ -166,9 +177,9 @@ function edit(x) {
   if (!x) draft = null;
   $('top').textContent = x ? 'Change expense' : 'Amount (USD)';
   $('add').textContent = x ? 'Save changes' : 'Add expense';
-  $('recent').hidden = !!x; $('editing').hidden = !x;
+  $('links').hidden = !!x; $('editing').hidden = !x;
 }
-const show = list => { $('list').hidden = !list; $('f').hidden = list; scrollTo(0, 0) };
+const show = v => { const list = !!v; view = v; $('list').hidden = !list; $('title').textContent = 'Recent expenses'; $('f').hidden = list; scrollTo(0, 0) };
 function drawList(recent) {
   $('none').textContent = recent.length ? 'Tap an expense to change or delete it.' : 'No expenses yet.';
   $('items').replaceChildren(...recent.map(x => {
@@ -176,16 +187,30 @@ function drawList(recent) {
     b.type = 'button'; n.textContent = x.category || 'No category'; a.textContent = money(x.amount);
     const d = x.date && new Date(x.date + 'T00:00');
     s.textContent = [!d ? 'No date' : x.date === today() ? 'Today' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(d.getFullYear() !== new Date().getFullYear() && { year: 'numeric' }) }), x.note].filter(Boolean).join(' · ');
-    b.append(n, a, s); b.addEventListener('click', () => { edit(x); show(false) });
+    b.append(n, a, s); b.addEventListener('click', () => { edit(x); show('') });
     li.append(b); return li;
   }));
 }
 async function openList(recent, note) {
-  show(true); $('items').replaceChildren(); $('none').textContent = 'Loading…';
+  show('recent'); $('items').replaceChildren(); $('none').textContent = 'Loading…';
   try {
-    if (!recent) { const r = await call({ do: 'recent' }); if (!r.ok) { $('none').textContent = r.error; return } recent = r.recent }
+    if (!recent) { const r = await call({ do: 'recent' }); if (view !== 'recent') return; if (!r.ok) { $('none').textContent = r.error; return } recent = r.recent }
     drawList(recent); if (note) $('none').textContent = note;
-  } catch { $('none').textContent = 'Could not load. Check your internet and try again.' }
+  } catch { if (view === 'recent') $('none').textContent = 'Could not load. Check your internet and try again.' }
+}
+// This year's spending by everyone, one line per month up to now (or up to the last month that has expenses).
+function drawYear() {
+  if (!year?.months) return;
+  const now = year.year === +today().slice(0, 4) ? +today().slice(5, 7) : 12, last = Math.max(now, year.months.findLastIndex(n => n) + 1);
+  const line = (name, n, c) => { const li = document.createElement('li'); li.className = c; li.append(...[name, money(n)].map(t => { const s = document.createElement('span'); s.textContent = t; return s })); return li };
+  $('title').textContent = 'Expenses in ' + year.year; $('none').textContent = '';
+  $('items').replaceChildren(...year.months.slice(0, last).map((n, i) => line(new Date(2000, i, 1).toLocaleDateString('en-US', { month: 'long' }), n, 'month')),
+    line('Total', year.months.reduce((t, n) => t + n, 0), 'month sum'));
+}
+async function openYear() {
+  show('year'); $('title').textContent = 'This year by month'; $('items').replaceChildren(); $('none').textContent = 'Loading…'; drawYear();
+  try { const r = await call({ do: 'list' }); if (!r.ok && view === 'year') $('none').textContent = r.error }
+  catch { if (view === 'year') $('none').textContent = 'Could not load the latest. Check your internet and try again.' }
 }
 
 async function send(op, body, busy, button, done) {
@@ -221,7 +246,8 @@ $('del').addEventListener('click', () => {
 });
 $('cancel').addEventListener('click', () => { edit(null); openList() });
 $('recent').addEventListener('click', () => openList());
-$('back').addEventListener('click', () => { show(false) });
+$('year').addEventListener('click', openYear);
+$('back').addEventListener('click', () => { show('') });
 
 addEventListener('keydown', e => { if (/^(Tab|Arrow)/.test(e.key)) document.body.classList.add('kb') }, true);
 addEventListener('pointerdown', () => document.body.classList.remove('kb'), true);
@@ -234,7 +260,7 @@ function refresh() {
 }
 try { const [m, n] = JSON.parse(store.get('total')); if (API && key && m === thisMonth()) drawTotal(n) } catch {}
 if (!API) say('Preview: nothing is saved');
-if (API && !key) { say('Please open this page from your own link.', true); $('add').disabled = true; $('recent').hidden = true }
+if (API && !key) { say('Please open this page from your own link.', true); $('add').disabled = true; $('links').hidden = true }
 refresh();
 }
 </script>
