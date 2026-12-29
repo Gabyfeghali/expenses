@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Expenses</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Expenses">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+:root{color-scheme:light dark;
+/* The page's one color. Change these two (light mode, dark mode) and everything follows, except the home screen icon. */
+--accent:#5c7a75;--accent-dark:#a9c0bb;
+--bg:light-dark(#fff,#121615);--ink:light-dark(#1b2423,#ecf1f0);--mute:light-dark(#566361,#a9b5b3);
+--soft:light-dark(color-mix(in srgb,var(--accent) 9%,#fff),color-mix(in srgb,var(--accent-dark) 13%,#121615));
+--chosen:light-dark(color-mix(in srgb,var(--accent) 32%,#fff),color-mix(in srgb,var(--accent-dark) 36%,#121615));
+--pick:light-dark(var(--accent),var(--accent-dark));--on:light-dark(#fff,#121615);--bad:light-dark(#b3123a,#ff9db2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+form{min-height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column}
+.top{background:var(--accent);color:#fff;padding:14px 20px 12px}
+.line{display:flex;justify-content:space-between;gap:12px;font-size:15px;white-space:nowrap}
+.amt{display:flex;align-items:center;font-size:52px;font-weight:700;line-height:1.1}
+.amt input{flex:1;width:100%;border:0;background:none;color:#fff;font:inherit;padding:0 0 0 6px;outline:0;caret-color:#fff}
+.amt input::placeholder{color:#fff;opacity:.45}
+main{padding:14px 16px 0;display:grid;gap:12px}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+fieldset label{position:relative;display:grid;place-items:center;text-align:center;min-height:46px;padding:4px;border-radius:10px;background:var(--soft);font-size:15px;font-weight:500;line-height:1.15;cursor:pointer}
+fieldset input{font-size:16px;position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+/* Selected = a slightly darker cell, no outline. The outline is only for people moving by keyboard (class kb). */
+fieldset label:has(:checked),.row input:focus{background:var(--chosen)}
+*{-webkit-tap-highlight-color:transparent}
+:focus{outline:none}
+.kb label:has([type=radio]:focus),.kb button:focus,.kb .row input:focus{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+.row label{font-size:14px;color:var(--mute)}
+.row input{display:block;width:100%;height:46px;margin-top:4px;border:0;border-radius:10px;padding:11px 12px;background:var(--soft);color:var(--ink);font:inherit;font-size:16px;line-height:24px;-webkit-appearance:none;appearance:none;text-align:start}
+/* iPhone aligns the date to the top unless the field is a flex box; the padding above centers it either way */
+@supports (-webkit-touch-callout:none){.row input[type=date]{display:flex;align-items:center}}
+.row input::-webkit-date-and-time-value{text-align:start;margin:0;min-height:24px;line-height:24px}
+.row input::-webkit-datetime-edit,.row input::-webkit-datetime-edit-fields-wrapper{padding:0;line-height:24px}
+.row input::-webkit-calendar-picker-indicator{margin:0;padding:0}
+button{height:54px;border:0;border-radius:12px;background:var(--pick);color:var(--on);font-family:inherit;font-size:18px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.6}
+.plain{height:44px;background:none;color:var(--mute);font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.pair{display:grid;grid-template-columns:1fr 1fr}
+[hidden]{display:none!important}
+#list{max-width:520px;margin:auto}
+#list header{background:var(--accent);color:#fff;padding:10px 8px 10px 20px;display:flex;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:22px}
+#back{height:44px;background:none;color:#fff;font-size:16px;padding:0 12px}
+.kb #list header :focus{outline-color:#fff}
+#list ul{list-style:none;margin:0;padding:6px 16px}
+#list li button{width:100%;height:auto;min-height:60px;padding:8px 4px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;text-align:start;background:none;color:var(--ink);border-radius:0;border-bottom:1px solid var(--soft);font-size:16px;font-weight:600;line-height:1.3}
+#list small{grid-column:1/-1;font-size:14px;font-weight:400;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#none{padding:0 20px;text-align:center;color:var(--mute)}
+#msg{margin:0;min-height:21px;text-align:center;font-weight:600}
+#msg.bad{color:var(--bad)}
+</style>
+</head>
+<body>
+<form id="f" novalidate autocomplete="off">
+<div class="top"><div class="line"><label for="amount" id="top">Amount (USD)</label><span id="total"></span></div><div class="amt"><span aria-hidden="true">$</span><input id="amount" inputmode="decimal" placeholder="0" maxlength="12" required></div></div>
+<main>
+<!-- Date and note stay near the top: lower down, the phone keyboard covers them and the page jumps. -->
+<div class="row"><label>Date<input id="date" type="date"></label><label>Note (optional)<input id="note" maxlength="300" enterkeyhint="done"></label></div>
+<fieldset id="cats" aria-label="Category"></fieldset>
+<button id="add">Add expense</button>
+<p id="msg" role="status"></p>
+<button type="button" class="plain" id="recent">Recent expenses</button>
+<div class="pair" id="editing" hidden><button type="button" class="plain" id="cancel">Cancel</button><button type="button" class="plain" id="del">Delete</button></div>
+</main>
+</form>
+<section id="list" hidden>
+<header><h1>Recent expenses</h1><button type="button" id="back">Back</button></header>
+<ul id="items"></ul>
+<p id="none" role="status"></p>
+</section>
+<script>
+{
+// Address of the script that saves to the sheet. Empty = preview, nothing is saved.
+const API = 'https://script.google.com/macros/s/AKfycbxhQz7bTA5scbYtdeoAgRjqg6ET1yn07PAl8vxvRssRnIadseZDUUQXYXnKoW2w6Pay/exec';
+const $ = i => document.getElementById(i);
+const store = { get(k){ try { return localStorage.getItem(k) } catch { return null } }, set(k, v){ try { localStorage.setItem(k, v) } catch {} } };
+// The private part of each person's link says who is adding. It never appears on the page.
+const key = location.hash.slice(1) || store.get('key') || '';
+if (API && key) store.set('key', key);
+
+let cats = ['Groceries','Eating out','Shopping','Bills','Transport','Health','Travel & Fun','Gifts','Charity','Family support','Kids support','Other'];
+try { const c = JSON.parse(store.get('cats')); if (API && Array.isArray(c) && c.length) cats = c } catch {}
+let dateChosen = false, pending = null, editing = null, draft = null, sure = 0;
+
+const say = (t, bad) => { $('msg').textContent = t; $('msg').className = bad ? 'bad' : '' };
+const day = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+const today = () => day(new Date());
+const freshDate = () => { if (!dateChosen) $('date').value = today() };
+const picked = () => document.querySelector('#cats input:checked')?.value || '';
+
+function drawCats() {
+  const was = picked();
+  $('cats').replaceChildren(...cats.map((c, i) => {
+    const l = document.createElement('label'), r = document.createElement('input');
+    r.type = 'radio'; r.name = 'cat'; r.id = 'cat' + i; r.value = c; r.checked = c === was;
+    l.append(r, c);
+    return l;
+  }));
+}
+// "12,50" and "12.50" are the same; "1,250" and "1,250.75" are thousands.
+function readAmount(t) {
+  t = t.replace(/[\s$]/g, '');
+  if (/^-?\d+,\d{1,2}$/.test(t)) t = t.replace(',', '.');
+  else if (/^-?\d{1,3}(,\d{3})+(\.\d*)?$/.test(t)) t = t.replace(/,/g, '');
+  return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? Math.round(t * 100) / 100 : NaN;
+}
+// What everyone together spent this month. Every answer from the script brings it; an older answer never replaces a newer one.
+let asked = 0, shown = 0;
+const thisMonth = () => today().slice(0, 7);
+function drawTotal(n) { $('total').textContent = 'This month: ' + money(n) }
+async function call(body) {
+  const turn = ++asked, r = await ask(body);
+  if (typeof r.total === 'number' && turn > shown) { shown = turn; drawTotal(r.total); if (API) store.set('total', JSON.stringify([thisMonth(), r.total])) }
+  return r;
+}
+async function ask(body) {
+  if (!API) { await new Promise(r => setTimeout(r, 300)); return demo(body) }
+  const stop = new AbortController(), t = setTimeout(() => stop.abort(), 25000);
+  try { return await (await fetch(API, { method: 'POST', body: JSON.stringify({ key, ...body }), signal: stop.signal })).json() }
+  finally { clearTimeout(t) }
+}
+// Preview only: made-up expenses kept in memory until the page is closed.
+const ago = n => { const d = new Date(); d.setDate(d.getDate() - n); return day(d) };
+const made = [[86.4, 'Groceries', 0, ''], [32, 'Eating out', 1, 'Lunch'], [15.5, 'Transport', 1, 'Taxi'], [120, 'Bills', 3, 'Internet']]
+  .map(([amount, category, n, note], i) => ({ ref: 'm' + i, amount, category, date: ago(n), note }));
+function demo(q) {
+  const i = made.findIndex(x => x.ref === q.ref), { amount, category, note } = q;
+  if (q.do === 'add') made.unshift({ ref: q.id, amount, category, note, date: q.date || today() });
+  if (q.do === 'change') Object.assign(made[i], { amount, category, note, date: q.date });
+  if (q.do === 'delete') made.splice(i, 1);
+  return { ok: true, categories: cats, recent: made.map(x => ({ ...x })), total: made.filter(x => x.date.startsWith(thisMonth())).reduce((t, x) => t + x.amount, 0) };
+}
+function take(list) {
+  if (!Array.isArray(list) || !list.length || list.join('|') === cats.join('|')) return;
+  cats = list; store.set('cats', JSON.stringify(list)); drawCats();
+}
+
+$('date').addEventListener('change', () => { dateChosen = !!$('date').value && (!!editing || $('date').value !== today()); freshDate() });
+$('f').addEventListener('input', () => { pending = null; unsure(); say('') });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { freshDate(); refresh() } });
+
+const money = n => (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const unsure = () => { clearTimeout(sure); sure = 0; $('del').textContent = 'Delete' };
+const pick = c => document.querySelectorAll('#cats input').forEach(r => r.checked = r.value === c);
+
+// Fills the form: with an expense to change it, or with nothing to go back to adding.
+function edit(x) {
+  if (x && !editing) draft = { amount: $('amount').value, category: picked(), date: dateChosen ? $('date').value : '', note: $('note').value };
+  const v = x || draft || { amount: '', category: '', date: '', note: '' };
+  editing = x || null; pending = null; unsure(); say('');
+  $('amount').value = v.amount; pick(v.category); $('note').value = v.note;
+  dateChosen = !!v.date; $('date').value = v.date; freshDate();
+  if (!x) draft = null;
+  $('top').textContent = x ? 'Change expense' : 'Amount (USD)';
+  $('add').textContent = x ? 'Save changes' : 'Add expense';
+  $('recent').hidden = !!x; $('editing').hidden = !x;
+}
+const show = list => { $('list').hidden = !list; $('f').hidden = list; scrollTo(0, 0) };
+function drawList(recent) {
+  $('none').textContent = recent.length ? 'Tap an expense to change or delete it.' : 'No expenses yet.';
+  $('items').replaceChildren(...recent.map(x => {
+    const li = document.createElement('li'), b = document.createElement('button'), n = document.createElement('span'), a = document.createElement('span'), s = document.createElement('small');
+    b.type = 'button'; n.textContent = x.category || 'No category'; a.textContent = money(x.amount);
+    const d = x.date && new Date(x.date + 'T00:00');
+    s.textContent = [!d ? 'No date' : x.date === today() ? 'Today' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(d.getFullYear() !== new Date().getFullYear() && { year: 'numeric' }) }), x.note].filter(Boolean).join(' · ');
+    b.append(n, a, s); b.addEventListener('click', () => { edit(x); show(false) });
+    li.append(b); return li;
+  }));
+}
+async function openList(recent, note) {
+  show(true); $('items').replaceChildren(); $('none').textContent = 'Loading…';
+  try {
+    if (!recent) { const r = await call({ do: 'recent' }); if (!r.ok) { $('none').textContent = r.error; return } recent = r.recent }
+    drawList(recent); if (note) $('none').textContent = note;
+  } catch { $('none').textContent = 'Could not load. Check your internet and try again.' }
+}
+
+async function send(op, body, busy, button, done) {
+  // The same id is sent again on a retry, so nothing is ever saved twice.
+  if (pending?.do !== op) pending = { do: op, id: Date.now().toString(36) + Math.random().toString(36).slice(2), ...body };
+  const was = button.textContent;
+  $('f').inert = $('add').disabled = true; button.textContent = busy; say('');
+  let after;
+  try {
+    const r = await call(pending);
+    if (r.ok) { pending = null; after = () => done(r) }
+    else { pending = null; take(r.categories); say(r.error || 'Not saved. Please try again.', true) }
+  } catch { say('Not saved yet. Check your internet and tap again.', true) }
+  $('f').inert = $('add').disabled = false; button.textContent = was; after?.();
+}
+
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  if ($('add').disabled) return;
+  const amount = readAmount($('amount').value), category = picked(), note = $('note').value.trim();
+  if (!amount) { say('Enter the amount', true); $('amount').focus(); return }
+  if (!category) { say('Choose a category', true); return }
+  if (editing) send('change', { ref: editing.ref, amount, category, note, date: $('date').value }, 'Saving…', $('add'), r => { edit(null); openList(r.recent, 'Changes saved.') });
+  else send('add', { amount, category, note, date: dateChosen ? $('date').value : '' }, 'Saving…', $('add'), () => {
+    dateChosen = false; $('f').reset(); freshDate(); navigator.vibrate?.(30);
+    say((API ? 'Saved: ' : 'Preview, not saved: ') + money(amount) + ', ' + category);
+  });
+});
+$('del').addEventListener('click', () => {
+  if (!sure) { $('del').textContent = 'Tap again to delete'; sure = setTimeout(unsure, 5000); return }
+  unsure();
+  send('delete', { ref: editing.ref }, 'Deleting…', $('del'), r => { edit(null); openList(r.recent, 'Expense deleted.') });
+});
+$('cancel').addEventListener('click', () => { edit(null); openList() });
+$('recent').addEventListener('click', () => openList());
+$('back').addEventListener('click', () => { show(false) });
+
+addEventListener('keydown', e => { if (/^(Tab|Arrow)/.test(e.key)) document.body.classList.add('kb') }, true);
+addEventListener('pointerdown', () => document.body.classList.remove('kb'), true);
+
+drawCats(); freshDate();
+// On opening the page and on coming back to it: the latest categories and total, including what the other person added.
+function refresh() {
+  if (API && !key) return;
+  call({ do: 'list' }).then(r => { if (r.ok) take(r.categories); else say(r.error, true) }).catch(() => {});
+}
+try { const [m, n] = JSON.parse(store.get('total')); if (API && key && m === thisMonth()) drawTotal(n) } catch {}
+if (!API) say('Preview: nothing is saved');
+if (API && !key) { say('Please open this page from your own link.', true); $('add').disabled = true; $('recent').hidden = true }
+refresh();
+}
+</script>
+</body>
+</html>
