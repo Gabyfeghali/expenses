@@ -30,7 +30,7 @@ form{min-height:100%;max-width:520px;margin:auto;display:flex;flex-direction:col
 .amt input::placeholder{color:#fff;opacity:.45}
 main{padding:14px 16px 0;display:grid;gap:12px}
 fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-fieldset label{position:relative;display:grid;place-items:center;text-align:center;min-height:46px;padding:4px;border-radius:10px;background:var(--soft);font-size:15px;font-weight:500;line-height:1.15;cursor:pointer}
+fieldset label{position:relative;display:grid;place-items:center;text-align:center;min-height:46px;padding:4px 2px;border-radius:10px;background:var(--soft);font-size:clamp(12.5px,3.75vw,15px);font-weight:500;line-height:1.15;cursor:pointer}
 fieldset input{font-size:16px;position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
 /* Selected = a slightly darker cell, no outline. The outline is only for people moving by keyboard (class kb). */
 fieldset label:has(:checked),.row input:focus{background:var(--chosen)}
@@ -96,7 +96,7 @@ const store = { get(k){ try { return localStorage.getItem(k) } catch { return nu
 const key = location.hash.slice(1) || store.get('key') || '';
 if (API && key) store.set('key', key);
 
-let cats = ['Groceries','Eating out','Shopping','Bills','Transport','Health','Travel & Fun','Gifts','Charity','Family support','Kids support','Other'];
+let cats = ['Groceries','Shopping','Entertainment','Utilities','Transport','Subscription','Household','Health','Travel','Family','Charity','Other'];
 try { const c = JSON.parse(store.get('cats')); if (API && Array.isArray(c) && c.length) cats = c } catch {}
 let dateChosen = false, pending = null, editing = null, draft = null, sure = 0;
 
@@ -139,7 +139,7 @@ async function ask(body) {
 }
 // Preview only: made-up expenses kept in memory until the page is closed.
 const ago = n => { const d = new Date(); d.setDate(d.getDate() - n); return day(d) };
-const made = [[86.4, 'Groceries', 0, ''], [32, 'Eating out', 1, 'Lunch'], [15.5, 'Transport', 1, 'Taxi'], [120, 'Bills', 3, 'Internet']]
+const made = [[86.4, 'Groceries', 0, ''], [32, 'Entertainment', 1, 'Cinema'], [15.5, 'Transport', 1, 'Taxi'], [120, 'Utilities', 3, 'Internet']]
   .map(([amount, category, n, note], i) => ({ ref: 'm' + i, amount, category, date: ago(n), note }));
 function demoYear() {
   const y = today().slice(0, 4), m = +today().slice(5, 7) - 1;
